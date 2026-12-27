@@ -20,10 +20,13 @@
 - Internal chatbot: answers questions about the business, gives context and looks up customer information, with cited sources
 - Balancito: AI-powered accounting product
 
-## Projects
+## Side projects
 
 - [F4brica](https://f4brica.app) (2026): virtual studio where architects share 3D models with clients, organise projects and budgets, and work on real-time canvases. Tobias works on product discovery and SEO
 - Tolio (2025, discontinued): sharing-economy app for renting tools and hiring services between neighbours, born after the March 2025 flood in Bahía Blanca. It was Tobias's degree thesis
+
+## Other projects
+
 - [Monitor Legal](https://github.com/tobiasgatti02/monitor-legal): daily dashboard for Argentine law firms
 - [Web design](https://www.tobiasgatti.com/webs/en): websites designed and built for architecture and photography studios
 

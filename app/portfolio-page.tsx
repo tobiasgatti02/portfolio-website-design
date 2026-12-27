@@ -3,6 +3,7 @@
 import { useRef } from "react"
 import { Detail } from "./detail"
 import { FabricaLogo } from "./fabrica-logo"
+import { SideProject } from "./side-project"
 import { FirmawayLogo } from "./firmaway-logo"
 import { goudy } from "./font"
 import { GattiLogo } from "./gatti-logo"
@@ -91,9 +92,13 @@ export default function Portfolio({ locale: initial, titles }: { locale: Locale;
           <ul>
             {t.work.map(({ name, href, closed, dates, body }) => (
               <li key={name}>
-                {closed
-                  ? <span className={styles.closed}><s>{name}</s><SadFace label={closed} /></span>
-                  : <a href={href} target="_blank" rel="noopener noreferrer">{name === "Firmaway" ? <><span className={styles.heard}>Firmaway</span><FirmawayLogo /></> : <FabricaLogo />}</a>}
+                {name === "Firmaway"
+                  ? <a href={href} target="_blank" rel="noopener noreferrer"><span className={styles.heard}>Firmaway</span><FirmawayLogo /></a>
+                  : <SideProject after={closed ? 2.3 : 1.9}>
+                      {closed
+                        ? <span className={styles.closed}><s>{name}</s><SadFace label={closed} /></span>
+                        : <a href={href} target="_blank" rel="noopener noreferrer"><FabricaLogo /></a>}
+                    </SideProject>}
                 <span className={styles.dates} data-text>{dates}</span>
                 <span data-text>{body}</span>
               </li>

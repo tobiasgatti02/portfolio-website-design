@@ -133,6 +133,28 @@ html:has(.page) { scroll-snap-type: y mandatory; background: #eef1ea; }
 .page li .note { inset: calc(100% + .1rem) -1.35rem auto; box-sizing: content-box; padding-block: .3rem .45rem; font-size: inherit; line-height: inherit; }
 .page li > :last-child { grid-area: 1 / 2 / span 2; }
 .dates { color: color-mix(in srgb, var(--ink) 80%, var(--ground)); font-size: 1rem; font-style: italic; }
+/* "side" runs into the name of the project and shoves it to the right. Only transforms, so nothing else moves. */
+.side { --shove: 2.3rem; white-space: nowrap; }
+.side :is(.runs, .shoved) { display: inline-block; }
+.runs { width: var(--shove); color: var(--terracotta); font-size: 1rem; font-style: italic; }
+.side[data-state="wait"] .runs { opacity: 0; }
+.side[data-state="wait"] .shoved { transform: translateX(calc(var(--shove) * -1)); }
+.side[data-state="play"] .runs { animation: runs 1.05s var(--after) both; }
+.side[data-state="play"] .shoved { animation: shoved 1.05s var(--after) both; }
+@keyframes runs {
+  0% { opacity: 0; transform: translateX(calc(var(--shove) * -2)); animation-timing-function: cubic-bezier(.5, 0, .9, .6); }
+  28% { opacity: 1; transform: translateX(calc(var(--shove) * -1)); animation-timing-function: ease-out; }
+  50% { transform: translateX(.1rem); animation-timing-function: ease-in-out; }
+  72% { transform: translateX(-.08rem); animation-timing-function: ease-in-out; }
+  100% { transform: none; }
+}
+@keyframes shoved {
+  0%, 28% { transform: translateX(calc(var(--shove) * -1)); animation-timing-function: cubic-bezier(.1, .7, .3, 1); }
+  52% { transform: translateX(.6rem); animation-timing-function: ease-in-out; }
+  70% { transform: translateX(-.1rem); animation-timing-function: ease-in-out; }
+  85% { transform: translateX(.15rem); animation-timing-function: ease-in-out; }
+  100% { transform: none; }
+}
 .page .more { display: block; font-style: italic; }
 .page li a { justify-self: start; color: var(--cobalt); font-size: 1.25rem; text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--cobalt) 40%, transparent); text-decoration-thickness: 1px; text-underline-offset: .2em; transition: color .25s; }
 .page li [data-text] a { margin: 0; font-size: inherit; }
@@ -285,6 +307,7 @@ html:has(.sheet[open]) { overflow: hidden; scrollbar-gutter: stable; }
   .boat img, .note, .page .detail::before, .page .detail::after, .page .detail .painted { transition: none; }
   .page [data-state] :is(.stroke, .fill, .letter, .stop, .site, .lot > span, .wall, .slab) { animation: none; opacity: 1; }
   .page [data-state] .pencil { animation: none; }
+  .side[data-state] > * { animation: none; opacity: 1; transform: none; }
   .gatti[data-state] > * { animation: none; opacity: 1; }
   .paper, .page .sheet[data-open] .paper { transform: none; }
   .sea, .voyage, .voyage img, .sent p { animation: none; }
