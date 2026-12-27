@@ -36,8 +36,15 @@ html:has(.page) { scroll-snap-type: y mandatory; background: #eef1ea; }
 
 /* The pages */
 .page section { min-height: 100svh; padding: calc(var(--band) + var(--air)) var(--edge) var(--foot); scroll-snap-align: start; scroll-snap-stop: always; }
-/* Phones hide their toolbar on the way down and the screen grows. The last page fills that taller screen, or it could never reach its resting place. */
-.page section:last-child { min-height: 100lvh; }
+/* On touch screens the pages slide inside a frame instead of moving the document. The browser's toolbar then never
+   hides or returns, which would resize the screen and nudge the coast after arriving. */
+@media (hover: none) and (pointer: coarse) {
+  html:has(.page) { scroll-snap-type: none; }
+  .page main { position: relative; height: 100dvh; overflow: hidden auto; scroll-snap-type: y mandatory; scroll-behavior: smooth; scrollbar-width: none; }
+  .page section { min-height: 100%; }
+  .window, .nav { pointer-events: none; }
+  .nav a { pointer-events: auto; }
+}
 .page section p { max-width: var(--column); text-wrap: pretty; }
 .page section p a { color: var(--cobalt); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--cobalt) 40%, transparent); text-decoration-thickness: 1px; text-underline-offset: .2em; transition: color .25s, text-decoration-color .25s; }
 .page a[href^="mailto:"] { font-variant-numeric: lining-nums; }
@@ -287,7 +294,7 @@ html:has(.sheet[open]) { overflow: hidden; scrollbar-gutter: stable; }
 
 /* Too short to hold a page per screen: let it scroll freely. */
 @media (max-height: 600px) {
-  html:has(.page) { scroll-snap-type: none; }
+  html:has(.page), .page main { scroll-snap-type: none; }
   .page { --band: 32svh; --foot: 4.5rem; }
 }
 
@@ -306,6 +313,7 @@ html:has(.sheet[open]) { overflow: hidden; scrollbar-gutter: stable; }
 
 @media (prefers-reduced-motion: reduce) {
   .window { animation: none; }
+  .page main { scroll-behavior: auto; }
   .boat img, .note, .page .detail::before, .page .detail::after, .page .detail .painted { transition: none; }
   .page [data-state] :is(.stroke, .fill, .letter, .stop, .site, .lot > span, .wall, .slab) { animation: none; opacity: 1; }
   .page [data-state] .pencil { animation: none; }
