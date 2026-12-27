@@ -24,6 +24,11 @@ const github = social("github", "GitHub", "https://github.com/tobiasgatti02", 0.
 const twitter = social("x", "Twitter", "https://x.com/mtobiasg", 0.8)
 const firmaway = <a href="https://firmaway.us" target="_blank" rel="noopener noreferrer"><FirmawayLogo initial="play" /></a>
 
+const press = (name: string, href: string) => <a href={href} target="_blank" rel="noopener noreferrer">{name}</a>
+const uns = press("UNS", "https://www.enfoqueu.uns.edu.ar/conectar-es-crecer-se-recibio-de-ingeniero-en-sistemas-con-una-app-de-economia-colaborativa/")
+const bvc = press("BVC Noticias", "https://bvcnoticias.com.ar/2026/03/conectar-es-crecer-se-recibio-de-ingeniero-en-sistemas-con-una-app-de-economia-colaborativa/")
+const ocho = press("8000", "https://8000.ar/el-audio-del-orgullobahiense-3-2026/")
+
 const copy = {
   es: {
     nav: "Páginas",
@@ -36,7 +41,7 @@ const copy = {
     work: [
       { name: "Firmaway", href: "https://firmaway.us", dates: "nov 24’ – hoy", body: <>Creé la <Note term="célula de IA" note="Un equipo especializado en IA aplicada, que investiga todo el tiempo qué sumar a Firmaway." /> y un agente que resuelve tickets de soporte de punta a punta. Además, <Note term="Firmaway Capital" note="Firmaway como billetera virtual, para generar rendimientos." />, un <Note term="chatbot interno" note="Responde preguntas del negocio, da contexto y consulta información de clientes." /> y Balancito, contabilidad con IA.</> },
       { name: "F4brica", href: "https://f4brica.app", dates: "26’", body: "Un estudio virtual donde arquitectos comparten modelos 3D con sus clientes." },
-      { name: "Tolio", closed: "ya no existe", dates: "25’", body: "Fue la primera app de economía colaborativa en Argentina, y también mi tesis. La discontinué por falta de tiempo." },
+      { name: "Tolio", closed: "ya no existe", dates: "25’", body: <>Fue la primera app de economía colaborativa en Argentina, y también mi tesis. La discontinué por falta de tiempo. Salió en la {uns}, {bvc} y {ocho}.</> },
     ],
     more: "+ 6 webs y brandings para empresas",
     contact: <>Mi correo es {email}. También estoy en {linkedin}, {github} y {twitter}, y acá está mi <a href="/TobiasGatti_Cv.pdf" download>CV</a>.</>,
@@ -52,7 +57,7 @@ const copy = {
     work: [
       { name: "Firmaway", href: "https://firmaway.us", dates: "Nov 24’ – now", body: <>I created the <Note term="AI cell" note="A team specialised in applied AI, always researching what to bring into Firmaway." /> and an agent that resolves support tickets end to end. Also <Note term="Firmaway Capital" note="Firmaway as a digital wallet, for earning returns." />, an <Note term="internal chatbot" note="Answers questions about the business, gives context and looks up customer information." /> and Balancito, AI-powered accounting.</> },
       { name: "F4brica", href: "https://f4brica.app", dates: "26’", body: "A virtual studio where architects share 3D models with their clients." },
-      { name: "Tolio", closed: "no longer exists", dates: "25’", body: "It was Argentina’s first sharing-economy app, and also my thesis. I discontinued it for lack of time." },
+      { name: "Tolio", closed: "no longer exists", dates: "25’", body: <>It was Argentina’s first sharing-economy app, and also my thesis. I discontinued it for lack of time. Featured by {uns}, {bvc} and {ocho}.</> },
     ],
     more: "+ 6 websites and brandings for companies",
     contact: <>My email is {email}. I am also on {linkedin}, {github} and {twitter}, and here is my <a href="/TobiasGatti_Cv.pdf" download>CV</a>.</>,

@@ -87,6 +87,8 @@ html:has(.page) { scroll-snap-type: y mandatory; background: #eef1ea; }
 .dates { color: color-mix(in srgb, var(--ink) 80%, var(--ground)); font-size: 1rem; font-style: italic; }
 .page .more { display: block; font-style: italic; }
 .page li a { justify-self: start; color: var(--cobalt); font-size: 1.25rem; text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--cobalt) 40%, transparent); text-decoration-thickness: 1px; text-underline-offset: .2em; transition: color .25s; }
+.page li [data-text] a { margin: 0; font-size: inherit; }
+.page li [data-text] a:hover { color: var(--terracotta); }
 
 /* F4brica, built from its own drawing in its own ink and green */
 .fabrica { --ink-f: #18231f; --green: #24563e; color: var(--ink-f); display: inline-block; white-space: nowrap; line-height: 1.2; }
