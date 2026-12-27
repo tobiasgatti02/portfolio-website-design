@@ -16,9 +16,6 @@ export const metadata: Metadata = {
   applicationName: "Tobias Gatti",
   authors: [{ name: "Tobias Gatti", url: "https://www.tobiasgatti.com" }],
   creator: "Tobias Gatti",
-  icons: {
-    icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
-  },
 }
 
 export default async function RootLayout({

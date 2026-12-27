@@ -4,6 +4,7 @@ import { useRef } from "react"
 import { Sorts_Mill_Goudy } from "next/font/google"
 import { FabricaLogo } from "./fabrica-logo"
 import { FirmawayLogo } from "./firmaway-logo"
+import { GattiLogo } from "./gatti-logo"
 import { Journey } from "./journey"
 import { LanguageSwitcher } from "./language-switcher"
 import type { Locale } from "./locale"
@@ -40,7 +41,7 @@ const copy = {
     norths: "Además de mi veta técnica, trabajo con procesos creativos. Mis dos nortes son el arte, con todo lo que implica, y la ingeniería.",
     work: [
       { name: "Firmaway", href: "https://firmaway.us", dates: "nov 24’ – hoy", body: <>Creé la <Note term="célula de IA" note="Un equipo especializado en IA aplicada, que investiga todo el tiempo qué sumar a Firmaway." /> y un agente que resuelve tickets de soporte de punta a punta. Además, <Note term="Firmaway Capital" note="Firmaway como billetera virtual, para generar rendimientos." />, un <Note term="chatbot interno" note="Responde preguntas del negocio, da contexto y consulta información de clientes." /> y Balancito, contabilidad con IA.</> },
-      { name: "F4brica", href: "https://f4brica.app", dates: "26’", body: "Un estudio virtual donde arquitectos comparten modelos 3D con sus clientes." },
+      { name: "F4brica", href: "https://f4brica.app", dates: "26’", body: "Un estudio virtual donde arquitectos comparten modelos 3D con sus clientes, organizan proyectos y presupuestos, y trabajan juntos en canvases en tiempo real." },
       { name: "Tolio", closed: "ya no existe", dates: "25’", body: <>Fue la primera app de economía colaborativa en Argentina, y también mi tesis. La discontinué por falta de tiempo. Salió en la {uns}, {bvc} y {ocho}.</> },
     ],
     more: "+ 6 webs y brandings para empresas",
@@ -56,7 +57,7 @@ const copy = {
     norths: "Alongside my technical side, I work through creative processes. I steer by two norths: art, with everything it implies, and engineering.",
     work: [
       { name: "Firmaway", href: "https://firmaway.us", dates: "Nov 24’ – now", body: <>I created the <Note term="AI cell" note="A team specialised in applied AI, always researching what to bring into Firmaway." /> and an agent that resolves support tickets end to end. Also <Note term="Firmaway Capital" note="Firmaway as a digital wallet, for earning returns." />, an <Note term="internal chatbot" note="Answers questions about the business, gives context and looks up customer information." /> and Balancito, AI-powered accounting.</> },
-      { name: "F4brica", href: "https://f4brica.app", dates: "26’", body: "A virtual studio where architects share 3D models with their clients." },
+      { name: "F4brica", href: "https://f4brica.app", dates: "26’", body: "A virtual studio where architects share 3D models with their clients, organise projects and budgets, and work together on real-time canvases." },
       { name: "Tolio", closed: "no longer exists", dates: "25’", body: <>It was Argentina’s first sharing-economy app, and also my thesis. I discontinued it for lack of time. Featured by {uns}, {bvc} and {ocho}.</> },
     ],
     more: "+ 6 websites and brandings for companies",
@@ -80,7 +81,7 @@ export default function Portfolio({ locale: initial, titles }: { locale: Locale;
       }} />
       <main>
         <section id={home.id}>
-          <h1>Tobias Gatti</h1>
+          <h1>Tobias Gatti<GattiLogo /></h1>
           <div className={styles.intro}>
             <p className={styles.role}><Note term="Product Engineer" note={t.note} /> <span className={styles.at} data-text>{t.at}<span aria-hidden="true">{copy.es.at}</span><span aria-hidden="true">{copy.en.at}</span></span> {firmaway}</p>
             <p data-text>{t.studies}</p>
