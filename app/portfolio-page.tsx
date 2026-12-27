@@ -30,7 +30,7 @@ const copy = {
     pages: [{ id: "inicio", name: "Inicio" }, { id: "producto", name: "Producto" }, { id: "nortes", name: "Nortes" }, { id: "trabajo", name: "Trabajo" }, { id: "contacto", name: "Contacto" }],
     at: "en",
     note: "Une producto e ingeniería: entiende el problema, diseña la solución y la lleva a producción.",
-    studies: "Estudié Ingeniería en Sistemas en la UNS, en Argentina. Construyo productos de punta a punta, del problema del cliente a producción.",
+    studies: "Estudié Ingeniería en Sistemas en la UNS, en Argentina, y en 26’ pasé por la Universität Graz, en Austria. Construyo productos de punta a punta, del problema del cliente a producción.",
     beauty: "Soy un obsesionado por el producto y por su belleza. Me gustan los detalles.",
     norths: "Además de mi veta técnica, trabajo con procesos creativos. Mis dos nortes son el arte, con todo lo que implica, y la ingeniería.",
     work: [
@@ -46,7 +46,7 @@ const copy = {
     pages: [{ id: "home", name: "Home" }, { id: "product", name: "Product" }, { id: "compass", name: "Compass" }, { id: "work", name: "Work" }, { id: "contact", name: "Contact" }],
     at: "at",
     note: "Joins product and engineering: understands the problem, shapes the solution and ships it.",
-    studies: "I studied Systems Engineering at UNS, in Argentina. I build products end to end, from the customer’s problem to production.",
+    studies: "I studied Systems Engineering at UNS, in Argentina, and spent time at Universität Graz, in Austria, in 26’. I build products end to end, from the customer’s problem to production.",
     beauty: "I’m obsessed with product and its beauty. I love the details.",
     norths: "Alongside my technical side, I work through creative processes. I steer by two norths: art, with everything it implies, and engineering.",
     work: [
