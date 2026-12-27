@@ -1,10 +1,10 @@
 # Tobias Gatti
 
-> Tobias Gatti (also written Tobías Gatti; GitHub: tobiasgatti02) is a product engineer working across full stack and applied AI. At Firmaway (Nov 2024 - present) he built the Firmaway Capital release end to end and an internal RAG knowledge assistant with hybrid retrieval, verifiable citations and human-reviewed evals. He builds with Next.js, React, TypeScript, Node.js and PostgreSQL, and also designs and develops websites for studios and brands. He is open to remote engineering roles. Languages: Spanish (native), English (professional), German (B1).
+> Tobias Gatti (also written Tobías Gatti; GitHub: tobiasgatti02) is a Product Engineer at Firmaway, a systems engineer from UNS (Argentina), obsessed with product and its beauty, working between art and engineering. At Firmaway (Nov 2024 - present) he built the Firmaway Capital release end to end and an internal RAG knowledge assistant with hybrid retrieval, verifiable citations and human-reviewed evals. He builds with Next.js, React, TypeScript, Node.js and PostgreSQL, and also designs and develops websites for studios and brands. He is open to remote engineering roles. Languages: Spanish (native), English (professional), German (B1).
 
 ## Profile
 
-- [Portfolio (English)](https://www.tobiasgatti.com/en): experience, education, projects and contact
+- [Portfolio (English)](https://www.tobiasgatti.com/en): one-page introduction, work and contact
 - [Portfolio (Español)](https://www.tobiasgatti.com/es): versión en español
 - [CV (PDF)](https://www.tobiasgatti.com/TobiasGatti_Cv.pdf): one-page résumé
 - [GitHub](https://github.com/tobiasgatti02)

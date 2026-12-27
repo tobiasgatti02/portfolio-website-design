@@ -8,18 +8,18 @@ const PERSON_ID = `${SITE}/#person`
 
 const seo = {
   es: {
-    title: "Tobias Gatti | Product Engineer · Full stack e IA aplicada",
+    title: "Tobias Gatti | Product Engineer en Firmaway",
     description:
-      "Tobias Gatti, product engineer full stack e IA aplicada (Next.js, TypeScript, PostgreSQL, RAG). Lleva productos de punta a punta a producción. Disponible para trabajo remoto.",
-    jobTitle: "Product Engineer · Full stack e IA aplicada",
+      "Tobias Gatti, Product Engineer en Firmaway. Ingeniería en Sistemas (UNS, Argentina). Obsesionado por el producto y su belleza: arte e ingeniería, de la idea a producción.",
+    jobTitle: "Product Engineer",
     personDescription:
-      "Product engineer full stack en Firmaway: lanzamiento de Firmaway Capital y un asistente RAG interno con búsqueda híbrida y citas verificables. Creador de F4brica. Next.js, React, TypeScript, Node.js y PostgreSQL.",
+      "Product engineer en Firmaway: lanzamiento de Firmaway Capital y un asistente RAG interno con búsqueda híbrida y citas verificables. Creador de F4brica. Next.js, React, TypeScript, Node.js y PostgreSQL.",
   },
   en: {
-    title: "Tobias Gatti | Product Engineer · Full-Stack & Applied AI",
+    title: "Tobias Gatti | Product Engineer at Firmaway",
     description:
-      "Tobias Gatti, product engineer working across full stack and applied AI (Next.js, TypeScript, PostgreSQL, RAG). Ships products end to end. Open to remote roles.",
-    jobTitle: "Product Engineer · Full-Stack & Applied AI",
+      "Tobias Gatti, Product Engineer at Firmaway. Systems Engineering (UNS, Argentina). Obsessed with product and its beauty: art and engineering, from idea to production.",
+    jobTitle: "Product Engineer",
     personDescription:
       "Product engineer at Firmaway: built the Firmaway Capital release and an internal RAG assistant with hybrid retrieval and verifiable citations. Creator of F4brica. Next.js, React, TypeScript, Node.js and PostgreSQL.",
   },
@@ -63,7 +63,7 @@ function structuredData(locale: Locale) {
         inLanguage: locale,
         isPartOf: { "@id": `${SITE}/#website` },
         mainEntity: { "@id": PERSON_ID },
-        dateModified: "2026-10-30",
+        dateModified: "2026-12-27",
       },
       {
         "@type": "WebSite",
@@ -106,7 +106,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   if (!isLocale(locale)) return {}
   const es = locale === "es"
   const { title, description } = seo[locale]
-  const image = { url: `/${locale}/opengraph-image`, width: 1200, height: 630, alt: title }
+  const image = { url: `/panorama/share-${locale}.jpg`, width: 1200, height: 630, alt: title }
   return {
     title,
     description,
@@ -128,6 +128,6 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   if (!isLocale(locale)) notFound()
   return <>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData(locale)).replace(/</g, "\\u003c") }} />
-    <Portfolio locale={locale} />
+    <Portfolio locale={locale} titles={{ es: seo.es.title, en: seo.en.title }} />
   </>
 }
