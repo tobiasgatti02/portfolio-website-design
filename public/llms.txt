@@ -1,6 +1,6 @@
 # Tobias Gatti
 
-> Tobias Gatti (also written Tobías Gatti; GitHub: tobiasgatti02) is a Product Engineer at Firmaway, a systems engineer from UNS (Argentina), obsessed with product and its beauty, working between art and engineering. At Firmaway (Nov 2024 - present) he built the Firmaway Capital release end to end and an internal RAG knowledge assistant with hybrid retrieval, verifiable citations and human-reviewed evals. He builds with Next.js, React, TypeScript, Node.js and PostgreSQL, and also designs and develops websites for studios and brands. He is open to remote engineering roles. Languages: Spanish (native), English (professional), German (B1).
+> Tobias Gatti (also written Tobías Gatti) is a Product Engineer at Firmaway, from Bahía Blanca, Argentina, working between art and engineering with a full-stack and applied AI background. Tobias created Firmaway's AI cell and an AI agent that resolves customer support tickets end to end. Open to remote engineering roles. Languages: Spanish (native), English (professional), German (B1).
 
 ## Profile
 
@@ -9,21 +9,35 @@
 - [CV (PDF)](https://www.tobiasgatti.com/TobiasGatti_Cv.pdf): one-page résumé
 - [GitHub](https://github.com/tobiasgatti02)
 - [LinkedIn](https://www.linkedin.com/in/tobias-gatti-610a83170)
+- [X](https://x.com/mtobiasg)
 - Contact: tobiasgatti02@gmail.com
+
+## Work at Firmaway (Nov 2024 - present)
+
+- AI cell: a team specialised in applied AI and constant research, created by Tobias, that helps every department build its own internal tools
+- AI support agent: triages each ticket, diagnoses it, proposes fixes behind human approval and drafts the reply, in about 1-2 minutes
+- Firmaway Capital: Firmaway as a digital wallet, for earning returns
+- Internal chatbot: answers questions about the business, gives context and looks up customer information, with cited sources
+- Balancito: AI-powered accounting product
 
 ## Projects
 
-- [F4brica](https://f4brica.app): virtual studio for architecture firms: projects, deliverables, interactive 3D models and client feedback in one place
-- [Tolio](https://tolio.app): peer-to-peer sharing-economy marketplace with identity verification (face recognition), real-time WebSocket chat and Stripe escrow payments
-- Firmaway Knowledge Assistant (internal): RAG over product docs and PDFs with BM25 + embeddings, rank fusion, vision-based parsing, required citations and an evals console
-- [Monitor Legal](https://github.com/tobiasgatti02/monitor-legal): daily dashboard for Argentine law firms with PJN automation
-- [Web design work](https://www.tobiasgatti.com/webs/en): conceptual websites designed and built for architecture and photography studios (Estudio Aqua, Estudio Soler, Jut)
+- [F4brica](https://f4brica.app) (2026): virtual studio where architects share 3D models with clients, organise projects and budgets, and work on real-time canvases. Tobias works on product discovery and SEO
+- Tolio (2025, discontinued): sharing-economy app for renting tools and hiring services between neighbours, born after the March 2025 flood in Bahía Blanca. It was Tobias's degree thesis
+- [Monitor Legal](https://github.com/tobiasgatti02/monitor-legal): daily dashboard for Argentine law firms
+- [Web design](https://www.tobiasgatti.com/webs/en): websites designed and built for architecture and photography studios
+
+## Press about Tolio
+
+- [Universidad Nacional del Sur, Enfoque U (March 2026, Spanish)](https://www.enfoqueu.uns.edu.ar/conectar-es-crecer-se-recibio-de-ingeniero-en-sistemas-con-una-app-de-economia-colaborativa/)
+- [BVC Noticias (March 2026, Spanish)](https://bvcnoticias.com.ar/2026/03/conectar-es-crecer-se-recibio-de-ingeniero-en-sistemas-con-una-app-de-economia-colaborativa/)
+- [8000, El audio del #OrgulloBahiense (March 2026, Spanish)](https://8000.ar/el-audio-del-orgullobahiense-3-2026/)
 
 ## Education
 
-- Universidad Nacional del Sur (Argentina): software/systems engineering degree
-- University of Graz / Universität Graz (Austria, 2026): Machine Learning Economics specialization
+- Universidad Nacional del Sur (Argentina, 2025): systems engineering degree
+- Universität Graz / University of Graz (Austria, 2026): Machine Learning Economics specialization
 
 ## Skills
 
-Next.js, React, TypeScript, Node.js, PostgreSQL, tRPC, Stripe, WebSockets, REST APIs, Docker, AWS, LLM integration, RAG, LLM evaluation, Three.js, Cloudflare Workers AI, web design, product discovery.
+Product discovery, UX and design collaboration, Next.js, React, TypeScript, Node.js, PostgreSQL, REST APIs, WebSockets, Stripe, Docker, AWS, AI agents, LLM integration, RAG, LLM evaluation, observability.

@@ -10,9 +10,9 @@ const _geistMono = Geist_Mono({ subsets: ["latin"] })
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.tobiasgatti.com"),
-  title: "Tobias Gatti | Full-Stack Software Engineer & Web Developer",
+  title: "Tobias Gatti | Product Engineer at Firmaway",
   description:
-    "Tobias Gatti, product-oriented full-stack software engineer (Next.js, TypeScript, Node.js, PostgreSQL). Open to remote roles and freelance web projects.",
+    "Tobias Gatti, Product Engineer at Firmaway: product, art and engineering, from the customer’s problem to production.",
   applicationName: "Tobias Gatti",
   authors: [{ name: "Tobias Gatti", url: "https://www.tobiasgatti.com" }],
   creator: "Tobias Gatti",

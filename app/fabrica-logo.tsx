@@ -24,11 +24,12 @@ function refit({ currentTarget }: PointerEvent<HTMLSpanElement>) {
 export function FabricaLogo() {
   const [ref, state] = useAppear<HTMLSpanElement>()
   return (
-    <span ref={ref} className={styles.fabrica} role="img" aria-label="F4brica" data-state={state} onPointerEnter={refit}>
-      <span className={styles.site}>
-        {[..."F4brica"].map((letter, i) => <span key={i} className={styles.lot}><span style={{ "--i": i } as CSSProperties}>{letter}</span></span>)}
+    <span ref={ref} className={styles.fabrica} data-state={state} onPointerEnter={refit}>
+      <span className={styles.heard}>F4brica</span>
+      <span className={styles.site} aria-hidden="true">
+        {[..."F4brica"].map((letter, i) => <span key={i} className={styles.lot}><span data-letter={letter} style={{ "--i": i } as CSSProperties} /></span>)}
       </span>
-      <svg className={styles.plan} viewBox="0 0 40 40">
+      <svg className={styles.plan} viewBox="0 0 40 40" aria-hidden="true">
         <g filter="url(#brush)">
           <rect x="1.5" y="1.5" width="37" height="37" rx="2" fill="#fdfaf1" stroke="#a9aecb" strokeWidth="1.2" />
           <g className={styles.leftPlane}>

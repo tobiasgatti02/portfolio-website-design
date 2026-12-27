@@ -10,20 +10,32 @@ const seo = {
   es: {
     title: "Tobias Gatti | Product Engineer en Firmaway",
     description:
-      "Tobias Gatti, Product Engineer en Firmaway. Ingeniería en Sistemas (UNS, Argentina). Obsesionado por el producto y su belleza: arte e ingeniería, de la idea a producción.",
+      "Tobias Gatti, Product Engineer en Firmaway, donde creó la célula de IA. Ingeniería en Sistemas (UNS, Argentina) y Universität Graz. Producto, arte e ingeniería.",
     jobTitle: "Product Engineer",
+    imageAlt: "Dos gatos pintados, sentados en el pasto, miran el atardecer sobre el mar. Tobias Gatti, Product Engineer en Firmaway.",
     personDescription:
-      "Product engineer en Firmaway: lanzamiento de Firmaway Capital y un asistente RAG interno con búsqueda híbrida y citas verificables. Creador de F4brica. Next.js, React, TypeScript, Node.js y PostgreSQL.",
+      "Product Engineer en Firmaway, donde creó la célula de IA y un agente que resuelve tickets de soporte de punta a punta. Desarrollo full stack e IA aplicada con Next.js, React, TypeScript, Node.js y PostgreSQL.",
+    fabrica: "Estudio virtual donde arquitectos comparten modelos 3D con sus clientes, organizan proyectos y presupuestos, y trabajan juntos en canvases en tiempo real.",
+    tolio: "App de economía colaborativa para alquilar herramientas y contratar servicios entre vecinos. Fue la tesis de grado de Tobias Gatti en la UNS (2025). Discontinuada.",
   },
   en: {
     title: "Tobias Gatti | Product Engineer at Firmaway",
     description:
-      "Tobias Gatti, Product Engineer at Firmaway. Systems Engineering (UNS, Argentina). Obsessed with product and its beauty: art and engineering, from idea to production.",
+      "Tobias Gatti, Product Engineer at Firmaway and founder of its AI cell. Systems Engineering (UNS, Argentina) and Universität Graz. Product, art and engineering.",
     jobTitle: "Product Engineer",
+    imageAlt: "Two painted cats sit on the grass watching the sun set over the sea. Tobias Gatti, Product Engineer at Firmaway.",
     personDescription:
-      "Product engineer at Firmaway: built the Firmaway Capital release and an internal RAG assistant with hybrid retrieval and verifiable citations. Creator of F4brica. Next.js, React, TypeScript, Node.js and PostgreSQL.",
+      "Product Engineer at Firmaway, creator of its AI cell and of an agent that resolves support tickets end to end. Full-stack development and applied AI with Next.js, React, TypeScript, Node.js and PostgreSQL.",
+    fabrica: "A virtual studio where architects share 3D models with their clients, organise projects and budgets, and work together on real-time canvases.",
+    tolio: "Sharing-economy app for renting tools and hiring services between neighbours. It was Tobias Gatti's degree thesis at UNS (2025). Discontinued.",
   },
 } as const
+
+const press = [
+  { publisher: "Universidad Nacional del Sur", type: "NewsArticle", name: "“Conectar es crecer”: Se recibió de Ingeniero en Sistemas de la Información con una app de economía colaborativa", url: "https://www.enfoqueu.uns.edu.ar/conectar-es-crecer-se-recibio-de-ingeniero-en-sistemas-con-una-app-de-economia-colaborativa/" },
+  { publisher: "BVC Noticias", type: "NewsArticle", name: "“Conectar es crecer”: Se recibió de Ingeniero en Sistemas con una app de economía colaborativa", url: "https://bvcnoticias.com.ar/2026/03/conectar-es-crecer-se-recibio-de-ingeniero-en-sistemas-con-una-app-de-economia-colaborativa/" },
+  { publisher: "8000", type: "WebPage", name: "El audio del #OrgulloBahiense, marzo de 2026", url: "https://8000.ar/el-audio-del-orgullobahiense-3-2026/" },
+]
 
 function structuredData(locale: Locale) {
   const t = seo[locale]
@@ -41,18 +53,20 @@ function structuredData(locale: Locale) {
         url: SITE,
         email: "mailto:tobiasgatti02@gmail.com",
         jobTitle: t.jobTitle,
+        worksFor: { "@type": "Organization", name: "Firmaway", url: "https://firmaway.us" },
         description: t.personDescription,
-        sameAs: ["https://github.com/tobiasgatti02", "https://www.linkedin.com/in/tobias-gatti-610a83170"],
+        sameAs: ["https://github.com/tobiasgatti02", "https://www.linkedin.com/in/tobias-gatti-610a83170", "https://x.com/mtobiasg"],
         alumniOf: [
           { "@type": "CollegeOrUniversity", name: "Universidad Nacional del Sur", sameAs: "https://en.wikipedia.org/wiki/Universidad_Nacional_del_Sur" },
           { "@type": "CollegeOrUniversity", name: "University of Graz", alternateName: "Universität Graz", sameAs: "https://en.wikipedia.org/wiki/University_of_Graz" },
         ],
         knowsAbout: [
           "Full-stack web development", "Next.js", "React", "TypeScript", "Node.js", "PostgreSQL", "tRPC",
-          "Stripe payments", "WebSockets", "Web design", "Product engineering", "LLM integration", "Retrieval-augmented generation", "LLM evaluation", "Three.js",
+          "Stripe payments", "WebSockets", "Web design", "Product engineering", "AI agents", "LLM integration", "Retrieval-augmented generation", "LLM evaluation", "Three.js",
         ],
         knowsLanguage: ["es", "en", "de"],
         mainEntityOfPage: { "@id": `${pageUrl}#profile` },
+        subjectOf: press.map(({ publisher, type, name, url }) => ({ "@type": type, "@id": url, name, url, inLanguage: "es", publisher: { "@type": "Organization", name: publisher } })),
       },
       {
         "@type": "ProfilePage",
@@ -63,6 +77,7 @@ function structuredData(locale: Locale) {
         inLanguage: locale,
         isPartOf: { "@id": `${SITE}/#website` },
         mainEntity: { "@id": PERSON_ID },
+        primaryImageOfPage: { "@type": "ImageObject", url: `${SITE}/panorama/share-${locale}.jpg`, width: 1200, height: 630, caption: t.imageAlt },
         dateModified: "2026-12-27",
       },
       {
@@ -79,21 +94,18 @@ function structuredData(locale: Locale) {
         name: "F4brica",
         url: "https://f4brica.app",
         applicationCategory: "BusinessApplication",
-        description: locale === "es"
-          ? "Estudio virtual para arquitectura: modelos 3D navegables, entregas versionadas y comentarios de clientes anclados en el modelo."
-          : "A virtual studio for architecture: navigable 3D models, versioned deliverables and client comments pinned to the model.",
-        creator: { "@id": PERSON_ID },
+        description: t.fabrica,
+        contributor: { "@id": PERSON_ID },
       },
       {
-        "@type": "WebApplication",
-        "@id": "https://tolio.app/#app",
+        "@type": "CreativeWork",
+        "@id": `${SITE}/#tolio`,
         name: "Tolio",
-        url: "https://tolio.app",
-        applicationCategory: "LifestyleApplication",
-        description: locale === "es"
-          ? "Marketplace de economía colaborativa con verificación de identidad, chat en tiempo real y pagos en garantía con Stripe."
-          : "Peer-to-peer sharing-economy marketplace with identity verification, real-time chat and Stripe escrow payments.",
+        dateCreated: "2025",
+        creativeWorkStatus: "Discontinued",
+        description: t.tolio,
         creator: { "@id": PERSON_ID },
+        subjectOf: press.map(({ url }) => ({ "@id": url })),
       },
     ],
   }
@@ -105,8 +117,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale } = await params
   if (!isLocale(locale)) return {}
   const es = locale === "es"
-  const { title, description } = seo[locale]
-  const image = { url: `/panorama/share-${locale}.jpg`, width: 1200, height: 630, alt: title }
+  const { title, description, imageAlt } = seo[locale]
+  const image = { url: `/panorama/share-${locale}.jpg`, width: 1200, height: 630, alt: imageAlt }
   return {
     title,
     description,
@@ -119,7 +131,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
       firstName: "Tobias", lastName: "Gatti", username: "tobiasgatti02",
       locale: es ? "es_AR" : "en_US", alternateLocale: es ? ["en_US"] : ["es_AR"], images: [image],
     },
-    twitter: { card: "summary_large_image", title, description, images: [image.url] },
+    twitter: { card: "summary_large_image", title, description, site: "@mtobiasg", creator: "@mtobiasg", images: [{ url: image.url, alt: imageAlt }] },
   }
 }
 

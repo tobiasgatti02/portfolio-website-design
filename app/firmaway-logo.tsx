@@ -34,7 +34,7 @@ export function FirmawayLogo({ initial }: { initial?: "play" }) {
   const last = LETTERS.length - 1
 
   return (
-    <svg ref={ref} className={styles.logo} viewBox="0 0 1320 290" role="img" aria-label="Firmaway" data-state={state} onPointerEnter={recolour}>
+    <svg ref={ref} className={styles.logo} viewBox="0 0 1320 290" aria-hidden="true" data-state={state} onPointerEnter={recolour}>
       <rect width="1320" height="290" fill="none" pointerEvents="all" />
       {LETTERS.map((d, i) => (
         <g key={i} className={i === last ? styles.stop : styles.letter} style={{ "--i": i } as CSSProperties}>

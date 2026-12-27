@@ -18,12 +18,12 @@ const goudy = Sorts_Mill_Goudy({ weight: "400", style: ["normal", "italic"], sub
 const EMAIL = "tobiasgatti02@gmail.com"
 const email = <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
 const social = (name: "linkedin" | "github" | "x", label: string, href: string, after: number) => (
-  <a className={`${styles.social} ${styles[name]}`} href={href} aria-label={label} title={label} target="_blank" rel="noopener noreferrer"><TileIcon name={name} after={after} /></a>
+  <a className={`${styles.social} ${styles[name]}`} href={href} title={label} target="_blank" rel="me noopener noreferrer"><span className={styles.heard}>{label}</span><TileIcon name={name} after={after} /></a>
 )
 const linkedin = social("linkedin", "LinkedIn", "https://www.linkedin.com/in/tobias-gatti-610a83170", 0)
 const github = social("github", "GitHub", "https://github.com/tobiasgatti02", 0.4)
 const twitter = social("x", "Twitter", "https://x.com/mtobiasg", 0.8)
-const firmaway = <a href="https://firmaway.us" target="_blank" rel="noopener noreferrer"><FirmawayLogo initial="play" /></a>
+const firmaway = <a href="https://firmaway.us" target="_blank" rel="noopener noreferrer"><span className={styles.heard}>Firmaway</span><FirmawayLogo initial="play" /></a>
 
 const press = (name: string, href: string) => <a href={href} target="_blank" rel="noopener noreferrer">{name}</a>
 const uns = press("UNS", "https://www.enfoqueu.uns.edu.ar/conectar-es-crecer-se-recibio-de-ingeniero-en-sistemas-con-una-app-de-economia-colaborativa/")
@@ -83,19 +83,19 @@ export default function Portfolio({ locale: initial, titles }: { locale: Locale;
         <section id={home.id}>
           <h1>Tobias Gatti<GattiLogo /></h1>
           <div className={styles.intro}>
-            <p className={styles.role}><Note term="Product Engineer" note={t.note} /> <span className={styles.at} data-text>{t.at}<span aria-hidden="true">{copy.es.at}</span><span aria-hidden="true">{copy.en.at}</span></span> {firmaway}</p>
+            <p className={styles.role}><Note term="Product Engineer" note={t.note} /> <span className={styles.at} data-text>{t.at}<span data-word={copy.es.at} aria-hidden="true" /><span data-word={copy.en.at} aria-hidden="true" /></span> {firmaway}</p>
             <p data-text>{t.studies}</p>
           </div>
         </section>
-        <section id={product.id} aria-label={product.name}><p className={styles.line} data-text>{t.beauty}</p></section>
-        <section id={compass.id} aria-label={compass.name}><p className={styles.line} data-text>{t.norths}</p></section>
-        <section id={work.id} aria-label={work.name}>
+        <section id={product.id} aria-label={product.name}><h2 className={styles.heard}>{product.name}</h2><p className={styles.line} data-text>{t.beauty}</p></section>
+        <section id={compass.id} aria-label={compass.name}><h2 className={styles.heard}>{compass.name}</h2><p className={styles.line} data-text>{t.norths}</p></section>
+        <section id={work.id} aria-label={work.name}><h2 className={styles.heard}>{work.name}</h2>
           <ul>
             {t.work.map(({ name, href, closed, dates, body }) => (
               <li key={name}>
                 {closed
                   ? <span className={styles.closed}><s>{name}</s><SadFace label={closed} /></span>
-                  : <a href={href} target="_blank" rel="noopener noreferrer">{name === "Firmaway" ? <FirmawayLogo /> : <FabricaLogo />}</a>}
+                  : <a href={href} target="_blank" rel="noopener noreferrer">{name === "Firmaway" ? <><span className={styles.heard}>Firmaway</span><FirmawayLogo /></> : <FabricaLogo />}</a>}
                 <span className={styles.dates} data-text>{dates}</span>
                 <span data-text>{body}</span>
               </li>
@@ -103,7 +103,7 @@ export default function Portfolio({ locale: initial, titles }: { locale: Locale;
             <li className={styles.more} data-text>{t.more}</li>
           </ul>
         </section>
-        <section id={contact.id} aria-label={contact.name}>
+        <section id={contact.id} aria-label={contact.name}><h2 className={styles.heard}>{contact.name}</h2>
           <p className={styles.line} data-text>{t.contact}</p>
         </section>
       </main>
