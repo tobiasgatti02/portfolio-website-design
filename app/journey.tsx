@@ -12,12 +12,24 @@ export function Journey({ pages, label }: { pages: { id: string; name: string }[
   const navRef = useRef<HTMLElement>(null)
   const [active, setActive] = useState(0)
 
+  // The address always names the page on screen, so a refresh opens that page and not the last one tapped in the menu.
+  // Phones restore the scroll before the pages have their final height, so that is left to the address too.
+  useEffect(() => {
+    history.scrollRestoration = "manual"
+    const [entry] = performance.getEntriesByType("navigation") as PerformanceNavigationTiming[]
+    if (entry && entry.type !== "navigate") {
+      const page = document.getElementById(window.location.hash.slice(1))
+      window.scrollTo({ top: page?.offsetTop ?? 0, behavior: "instant" })
+    }
+    return () => { history.scrollRestoration = "auto" }
+  }, [])
+
   useEffect(() => {
     const strip = stripRef.current
     if (!strip) return
     const sections = pages.map(({ id }) => document.getElementById(id)).filter((el) => el !== null)
     const links = [...(navRef.current?.querySelectorAll("a") ?? [])], boat = navRef.current?.querySelector<HTMLElement>("[data-boat]")
-    let frame = 0, sailed = window.scrollY
+    let frame = 0, settled = 0, sailed = window.scrollY
     const update = () => {
       frame = 0
       const y = window.scrollY, last = sections.length - 1
@@ -39,6 +51,12 @@ export function Journey({ pages, label }: { pages: { id: string; name: string }[
       }
       sailed = y
       setActive(Math.round(i + t))
+      clearTimeout(settled)
+      settled = window.setTimeout(() => {
+        const hash = i + t < .5 ? "" : `#${sections[Math.round(i + t)].id}`
+        // Next's own state is kept, which changes the address without rendering the page again.
+        if (hash !== window.location.hash) window.history.replaceState(window.history.state, "", window.location.pathname + window.location.search + hash)
+      }, 250)
     }
     const schedule = () => { frame ||= requestAnimationFrame(update) }
     update()
@@ -47,6 +65,7 @@ export function Journey({ pages, label }: { pages: { id: string; name: string }[
     window.addEventListener("resize", schedule)
     return () => {
       cancelAnimationFrame(frame)
+      clearTimeout(settled)
       window.removeEventListener("scroll", schedule)
       window.removeEventListener("resize", schedule)
     }

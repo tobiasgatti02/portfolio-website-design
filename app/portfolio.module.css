@@ -36,6 +36,8 @@ html:has(.page) { scroll-snap-type: y mandatory; background: #eef1ea; }
 
 /* The pages */
 .page section { min-height: 100svh; padding: calc(var(--band) + var(--air)) var(--edge) var(--foot); scroll-snap-align: start; scroll-snap-stop: always; }
+/* Phones hide their toolbar on the way down and the screen grows. The last page fills that taller screen, or it could never reach its resting place. */
+.page section:last-child { min-height: 100lvh; }
 .page section p { max-width: var(--column); text-wrap: pretty; }
 .page section p a { color: var(--cobalt); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--cobalt) 40%, transparent); text-decoration-thickness: 1px; text-underline-offset: .2em; transition: color .25s, text-decoration-color .25s; }
 .page a[href^="mailto:"] { font-variant-numeric: lining-nums; }
