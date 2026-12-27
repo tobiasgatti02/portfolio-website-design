@@ -24,11 +24,13 @@ html:has(.page) { scroll-snap-type: y mandatory; background: #eef1ea; }
 /* The coast */
 .window { position: fixed; z-index: 1; inset: 0 0 auto; height: var(--band); overflow: hidden; background: var(--ground); animation: arrive 1.1s cubic-bezier(.3, .6, .2, 1) both; }
 .strip { display: flex; width: max-content; height: 100%; will-change: transform; }
+/* The paintings overlap by a hair, so no seam shows when their widths are not whole pixels. */
+.strip img + img, .sunset img + img { margin-left: -1px; }
 .strip img { width: auto; height: 100%; max-width: none; aspect-ratio: 2128 / 760; }
 @keyframes arrive { from { opacity: 0; } to { opacity: 1; } }
 
-/* Text dissolves on its way under the coast and the navigation. Each veil only covers empty ground at rest. */
-.page::before, .nav::before { content: ""; pointer-events: none; }
+/* Text dissolves on its way under the coast and the navigation. --veil is 0 at rest, set in journey.tsx. */
+.page::before, .nav::before { content: ""; pointer-events: none; opacity: var(--veil, 0); }
 .page::before { position: fixed; z-index: 1; inset: calc(var(--band) - 1px) 0 auto; height: var(--air); background: linear-gradient(to bottom, var(--mist)); }
 .nav::before { position: absolute; inset: auto 0 calc(100% - 1px); height: 3rem; background: linear-gradient(to top, var(--mist)); }
 
@@ -59,7 +61,7 @@ html:has(.page) { scroll-snap-type: y mandatory; background: #eef1ea; }
 .at > span::before { content: attr(data-word); }
 /* Read by screen readers and search engines, not painted */
 .page .heard { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; font-size: 1rem; }
-.term { font: inherit; text-align: inherit; letter-spacing: inherit; cursor: help; text-decoration: underline dotted; text-decoration-color: color-mix(in srgb, var(--terracotta) 75%, transparent); text-decoration-thickness: 2px; text-underline-offset: .25em; }
+.term { font: inherit; text-align: inherit; letter-spacing: inherit; cursor: default; text-decoration: underline dotted; text-decoration-color: color-mix(in srgb, var(--terracotta) 75%, transparent); text-decoration-thickness: 2px; text-underline-offset: .25em; }
 .term:focus-visible { outline: 2px solid var(--terracotta); outline-offset: 4px; }
 .note { position: absolute; z-index: 1; display: grid; inset: 2rem -1.35rem -1rem; padding-top: .6rem; color: var(--ink); font-size: 1.25rem; font-style: normal; letter-spacing: 0; line-height: 1.55; visibility: hidden; clip-path: inset(-1rem 100% -1rem -1rem); transition: clip-path .55s cubic-bezier(.3, .6, .2, 1), visibility 0s .55s; }
 .note[data-open] { visibility: visible; clip-path: inset(-1rem); transition-delay: 0s; }
@@ -95,6 +97,32 @@ html:has(.page) { scroll-snap-type: y mandatory; background: #eef1ea; }
 @keyframes beat { 0% { opacity: 0; transform: scale(0); } 18% { opacity: 1; transform: scale(1.12); } 28%, 40% { transform: scale(1); } 54% { transform: scale(.45); } 68%, 74% { transform: scale(1); } 87% { transform: scale(.45); } to { transform: scale(1); } }
 
 .line { font-size: clamp(1.5rem, 2.5vw, 2.125rem); line-height: 1.38; }
+
+/* "Details", repainted letter by letter: each one takes a material of the coast, over a course of its tiles.
+   One glyph holds both layers, ink over material, so no edge of the ink shows once it is painted.
+   At rest the material waits outside the letter: two layers at once would look bolder than the text around. */
+.detail { position: relative; display: inline-block; white-space: nowrap; font-kerning: none; font-variant-ligatures: none; cursor: none; }
+.painted { display: inline-block; background: linear-gradient(var(--ink), var(--ink)) 100% 0 / 100% 100% no-repeat, url("/panorama/materials.webp") calc(var(--i) * -1.4em) 3em / 11.2em 1.4em no-repeat; background-clip: text; color: transparent; transition: background-size .35s ease-out, background-position 0s .35s; }
+.painted::before { content: attr(data-letter); }
+.detail::before, .detail::after { content: ""; position: absolute; left: 0; right: 0; transition: clip-path .4s cubic-bezier(.3, .6, .2, 1); }
+.detail::before { bottom: -.2em; height: .34em; background: url("/panorama/tiles.webp") 0 0 / 100% 100%; clip-path: inset(0 100% 0 0); }
+.detail::after { inset-inline: -.08em; bottom: .02em; height: .2em; background: var(--terracotta); mask: var(--stroke) center / 100% 100% no-repeat; clip-path: inset(0); }
+.detail[data-open] .painted { background-size: 0 100%, 11.2em 1.4em; background-position: 100% 0, calc(var(--i) * -1.4em) 0; transition: background-size .45s cubic-bezier(.35, .1, .3, 1) calc(var(--i) * .11s), background-position 0s calc(var(--i) * .11s); }
+.detail[data-open]::before { clip-path: inset(0); transition: clip-path 1.2s cubic-bezier(.35, .1, .3, 1) .1s; }
+.detail[data-open]::after { clip-path: inset(0 0 0 100%); transition-duration: .9s; }
+/* Without a mouse it paints itself once the page arrives. */
+@media (hover: none) {
+  .detail[data-state="play"] .painted { background-size: 0 100%, 11.2em 1.4em; background-position: 100% 0, calc(var(--i) * -1.4em) 0; transition: background-size .45s cubic-bezier(.35, .1, .3, 1) calc(.7s + var(--i) * .11s), background-position 0s calc(.7s + var(--i) * .11s); }
+  .detail[data-state="play"]::before { clip-path: inset(0); transition: clip-path 1.2s cubic-bezier(.35, .1, .3, 1) .8s; }
+  .detail[data-state="play"]::after { clip-path: inset(0 0 0 100%); transition: clip-path .9s cubic-bezier(.3, .6, .2, 1) .7s; }
+}
+/* The cursor over it: a small glass that enlarges the line for real */
+.glass { --size: 6.6rem; position: fixed; z-index: 4; top: 0; left: 0; width: var(--size); height: var(--size); margin: calc(var(--size) / -2) 0 0 calc(var(--size) / -2); pointer-events: none; opacity: 0; scale: .7; transition: opacity .18s, scale .3s cubic-bezier(.3, .6, .2, 1); }
+.glass[data-open] { opacity: 1; scale: 1; }
+.glass svg { position: absolute; inset: 0; overflow: visible; }
+.lens { position: absolute; inset: 0; overflow: hidden; border-radius: 50%; background: var(--ground); }
+.lens > p { position: absolute; top: 0; left: 0; transform-origin: 0 0; text-wrap: pretty; }
+@media (forced-colors: active) { .painted { color: CanvasText; } }
 
 /* Work */
 .page ul { display: grid; gap: .7rem; max-width: 46rem; font-size: 1.125rem; line-height: 1.45; }
@@ -138,12 +166,65 @@ html:has(.page) { scroll-snap-type: y mandatory; background: #eef1ea; }
 .closed s::after { content: ""; position: absolute; left: -.2rem; right: -.2rem; top: 46%; height: .32rem; background: var(--terracotta); mask: var(--stroke) center / 100% 100% no-repeat; }
 .face { display: inline-block; width: 1em; height: 1em; margin-left: .5rem; vertical-align: -.16em; color: var(--terracotta); }
 
-/* Navigation: the current page is marked with a single brushstroke */
+/* Navigation: a little boat sails under the names and rests below the current page */
 .nav { position: fixed; z-index: 2; inset: auto 0 0; display: flex; gap: 1.75rem; padding: .75rem var(--edge) 1.5rem; background: var(--ground); font-size: 1.0625rem; }
 .nav a { position: relative; padding: .45rem 0 .7rem; transition: color .3s; }
-.nav a::after { content: ""; position: absolute; left: -.25rem; right: -.25rem; bottom: .3rem; height: .4rem; background: var(--terracotta); mask: var(--stroke) center / 100% 100% no-repeat; clip-path: inset(0 100% 0 0); transition: clip-path .5s cubic-bezier(.3, .6, .2, 1); }
-.nav a[aria-current]::after { clip-path: inset(0); }
+.boat { position: absolute; bottom: .3rem; left: -1rem; width: 2rem; pointer-events: none; }
+.boat img { display: block; width: 100%; height: auto; transition: transform .45s cubic-bezier(.3, .6, .2, 1); }
+.boat[data-back] img { transform: scaleX(-1); }
 .nav a[aria-current], .nav a:hover { color: var(--cobalt); }
+
+/* The message sheet: a swipe of the same Walden cream as the notes, laid over a misted page */
+.sheet { position: fixed; inset: 0; width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; padding: 1.5rem; overflow-y: auto; overscroll-behavior: contain; background: none; color: var(--ink); }
+.sheet[open] { display: grid; }
+.sheet::backdrop { background: rgb(238 241 234 / .78); opacity: 0; transition: opacity .38s ease; }
+.sheet[data-open]::backdrop { opacity: 1; transition-duration: .5s; }
+html:has(.sheet[open]) { overflow: hidden; scrollbar-gutter: stable; }
+.paper { position: relative; display: grid; width: min(27rem, 100%); margin: auto; padding: 1.75rem 2rem 2rem; font-size: 1.125rem; line-height: 1.4; opacity: 0; transform: translateY(1.25rem) scale(.985); transition: opacity .32s ease, transform .38s cubic-bezier(.5, 0, .7, .4); }
+.sheet[data-open] .paper { opacity: 1; transform: none; transition: opacity .4s ease, transform .6s cubic-bezier(.2, .8, .25, 1); }
+.paper::before { content: ""; position: absolute; z-index: -1; inset: -.75rem; background: url("/panorama/paper.webp") 0 0 / 100% 100%; }
+.paper > form, .paper > .sent { grid-area: 1 / 1; }
+.paper form { display: grid; gap: .9rem; transition: opacity .35s; }
+.paper[data-sent] form { opacity: 0; }
+.paper h2 { color: var(--cobalt); font-size: 1.625rem; line-height: 1.2; }
+.paper label { display: grid; gap: .3rem; font-style: italic; }
+.field { position: relative; display: grid; }
+.field::before { content: ""; position: absolute; z-index: -1; inset: 0; background: #fcf4e2; filter: url(#brush); transition: background .25s; }
+.field:focus-within::before { background: #fffdf6; box-shadow: 0 0 0 2px var(--cobalt); }
+.field > * { width: 100%; padding: .5rem .75rem; border: 0; outline: 0; background: none; color: var(--ink); font: inherit; font-style: normal; resize: none; }
+.send { display: flex; align-items: center; gap: 1rem; }
+.send button { position: relative; flex: none; isolation: isolate; padding: .5rem 1.5rem; color: #fbeed2; cursor: pointer; }
+.send button::before { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(97deg, #24478f, #2f59ad 60%, #24478f); filter: url(#wash); transition: opacity .25s; }
+.send button:hover::before, .send button:disabled::before { opacity: .85; }
+.send p { font-size: 1rem; line-height: 1.3; }
+.send a { color: var(--cobalt); text-decoration: underline; text-underline-offset: .2em; }
+.sent { display: grid; place-content: center; justify-items: center; gap: 1.25rem; text-align: center; pointer-events: none; }
+.sent svg { width: 7rem; overflow: visible; }
+.sent p { font-size: 1.25rem; animation: arrive .6s ease-out 1.1s both; }
+.close { position: absolute; top: 1.1rem; right: 1.25rem; padding: .5rem; color: var(--ink); cursor: pointer; transition: color .25s; }
+.close:hover { color: var(--terracotta); }
+.close svg { width: 1.5rem; height: 1.5rem; }
+.paper button:focus-visible { outline: 2px solid var(--terracotta); outline-offset: 3px; }
+
+/* 404: the end of the coast. The sun sits at 2280 of 4256 across and 318 of 760 down the last two paintings. */
+.lost { --sea: clamp(17rem, 62svh, 44rem); min-height: 100svh; }
+.page.lost::before { content: none; }
+.sea { position: relative; height: var(--sea); overflow: hidden; animation: arrive 1.1s cubic-bezier(.3, .6, .2, 1) both; }
+.sunset { position: absolute; left: 50%; display: flex; width: max-content; height: 100%; transform: translateX(-53.571%); }
+.sunset img { width: auto; height: 100%; max-width: none; aspect-ratio: 2128 / 760; }
+.four { position: absolute; top: 41.84%; left: 50%; font-size: calc(var(--sea) * .3); line-height: 1; font-variant-numeric: lining-nums; background: url("/panorama/materials.webp") 0 0 / 11.2em 1.4em no-repeat; background-clip: text; color: transparent; filter: url(#brush); transform: translate(calc(-50% - var(--sea) * .175), -50%); }
+.four::before { content: attr(data-digit); }
+.four + .four { transform: translate(calc(-50% + var(--sea) * .175), -50%); }
+.voyage { position: absolute; top: 58%; left: 0; width: calc(var(--sea) * .13); animation: voyage 70s linear -22s infinite; }
+.voyage img { display: block; width: 100%; height: auto; transform-origin: 50% 90%; animation: bob 4.5s ease-in-out infinite alternate; }
+@keyframes voyage { from { transform: translateX(-20vw); } to { transform: translateX(110vw); } }
+@keyframes bob { from { transform: rotate(-2.5deg); } to { transform: translateY(4%) rotate(2.5deg); } }
+.lost .gatti { --ground: #8f3519; position: absolute; bottom: 4.5%; left: calc(50% - var(--sea) * .3); width: calc(var(--sea) * .25); height: calc(var(--sea) * .25); margin: 0; }
+.lost main { padding: clamp(1.5rem, 5svh, 3rem) var(--edge) 2rem; }
+.page.lost h1 { font-size: clamp(1.625rem, 3vw, 2.375rem); line-height: 1.25; letter-spacing: 0; text-transform: none; white-space: normal; text-wrap: balance; }
+.lost p { margin-top: .5rem; }
+.lost p a { color: var(--cobalt); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--cobalt) 40%, transparent); text-decoration-thickness: 1px; text-underline-offset: .2em; transition: color .25s; }
+.lost p a:hover { color: var(--terracotta); }
 
 .languages { position: fixed; z-index: 2; top: .75rem; right: 1.25rem; display: flex; color: var(--ink); font-size: 1.0625rem; }
 .languages a { padding: .5rem .6rem; }
@@ -161,6 +242,7 @@ html:has(.page) { scroll-snap-type: y mandatory; background: #eef1ea; }
   .page li > :last-child { display: block; }
   .page li a, .closed { margin-right: .5rem; font-size: 1.125rem; }
   .nav { justify-content: space-between; gap: .5rem; padding-block: .5rem .75rem; font-size: 1rem; }
+  .boat { bottom: .15rem; left: -.75rem; width: 1.5rem; }
 }
 
 /* Shorter screens give the coast less room so every page still fits above the navigation. */
@@ -171,9 +253,11 @@ html:has(.page) { scroll-snap-type: y mandatory; background: #eef1ea; }
 @media (max-width: 640px) {
   .languages { right: .75rem; background: color-mix(in srgb, var(--ground) 82%, transparent); }
 }
+@media (max-width: 640px) and (max-height: 860px) {
+  .page { --band: 30svh; --air: 1.25rem; }
+}
 @media (max-width: 640px) and (max-height: 740px) {
-  .page { --band: 25svh; }
-  .page section { padding-top: calc(var(--band) + 1rem); }
+  .page { --band: 25svh; --air: 1rem; }
   .page ul { gap: .45rem; }
 }
 
@@ -187,14 +271,22 @@ html:has(.page) { scroll-snap-type: y mandatory; background: #eef1ea; }
   .page ul { gap: .35rem; font-size: 1rem; line-height: 1.3; }
 }
 
+@media (max-width: 640px) {
+  .paper { padding: 1.5rem 1.35rem 1.75rem; }
+  .close { right: .75rem; }
+}
+
 @media (max-width: 345px) {
-  .gatti { display: none; }
+  h1 .gatti { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .window { animation: none; }
-  .nav a::after, .note { transition: none; }
+  .boat img, .note, .page .detail::before, .page .detail::after, .page .detail .painted { transition: none; }
   .page [data-state] :is(.stroke, .fill, .letter, .stop, .site, .lot > span, .wall, .slab) { animation: none; opacity: 1; }
   .page [data-state] .pencil { animation: none; }
   .gatti[data-state] > * { animation: none; opacity: 1; }
+  .paper, .page .sheet[data-open] .paper { transform: none; }
+  .sea, .voyage, .voyage img, .sent p { animation: none; }
+  .voyage { left: 18%; }
 }

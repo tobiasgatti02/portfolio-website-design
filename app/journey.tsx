@@ -9,13 +9,15 @@ const VIEWS = [1976, 3648, 5320, 6992, 8664].map((x) => x / 10640)
 /** The painted coast fixed above the pages, and the navigation below them. Scrolling walks along the coast. */
 export function Journey({ pages, label }: { pages: { id: string; name: string }[]; label: string }) {
   const stripRef = useRef<HTMLDivElement>(null)
+  const navRef = useRef<HTMLElement>(null)
   const [active, setActive] = useState(0)
 
   useEffect(() => {
     const strip = stripRef.current
     if (!strip) return
     const sections = pages.map(({ id }) => document.getElementById(id)).filter((el) => el !== null)
-    let frame = 0
+    const links = [...(navRef.current?.querySelectorAll("a") ?? [])], boat = navRef.current?.querySelector<HTMLElement>("[data-boat]")
+    let frame = 0, sailed = window.scrollY
     const update = () => {
       frame = 0
       const y = window.scrollY, last = sections.length - 1
@@ -27,10 +29,20 @@ export function Journey({ pages, label }: { pages: { id: string; name: string }[
       const width = strip.offsetWidth, screen = document.documentElement.clientWidth
       const x = Math.min(Math.max(0, view * width - screen / 2), Math.max(0, width - screen))
       strip.style.transform = `translate3d(${-x}px, 0, 0)`
+      // The veils over the text only exist between pages, so nothing at rest is ever faded.
+      strip.closest<HTMLElement>(`.${styles.page}`)?.style.setProperty("--veil", String(Math.min(1, Math.min(t, 1 - t) * 12)))
+      // The boat sails between the names as the coast goes by, and turns to face where it is heading.
+      const centre = (n: number) => links[n].offsetLeft + links[n].offsetWidth / 2
+      if (boat) {
+        boat.style.transform = `translateX(${centre(i) + (i < last ? (centre(i + 1) - centre(i)) * t : 0)}px)`
+        if (Math.abs(y - sailed) > 2) boat.toggleAttribute("data-back", y < sailed)
+      }
+      sailed = y
       setActive(Math.round(i + t))
     }
     const schedule = () => { frame ||= requestAnimationFrame(update) }
     update()
+    document.fonts.ready.then(schedule)
     window.addEventListener("scroll", schedule, { passive: true })
     window.addEventListener("resize", schedule)
     return () => {
@@ -46,8 +58,9 @@ export function Journey({ pages, label }: { pages: { id: string; name: string }[
         {[0, 1, 2, 3, 4].map((n) => <img key={n} src={`/panorama/${n}.webp`} alt="" width={2128} height={760} fetchPriority={n < 2 ? "high" : "low"} />)}
       </div>
     </div>
-    <nav className={styles.nav} aria-label={label}>
+    <nav ref={navRef} className={styles.nav} aria-label={label}>
       {pages.map(({ id, name }, i) => <a key={i} href={`#${id}`} aria-current={active === i ? "true" : undefined}><span data-text>{name}</span></a>)}
+      <span className={styles.boat} data-boat aria-hidden="true"><img src="/panorama/boat.webp" alt="" width={360} height={330} /></span>
     </nav>
   </>
 }
